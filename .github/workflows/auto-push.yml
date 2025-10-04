@@ -30,15 +30,14 @@ jobs:
     - name: Install dependencies
       run: |
         npm ci
-        npm install -g pnpm
 
     - name: Run tests
       run: |
-        pnpm test || echo "Tests failed, continuing..."
+        npm test || echo "Tests failed, continuing..."
 
     - name: Build project
       run: |
-        pnpm build || echo "Build failed, continuing..."
+        npm run build || echo "Build failed, continuing..."
 
     - name: Auto commit changes
       run: |

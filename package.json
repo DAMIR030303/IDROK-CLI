@@ -1,0 +1,58 @@
+{
+  "name": "idrok-cli",
+  "version": "1.0.0",
+  "description": "IDROK CLI - Kuchli va moslashuvchan command-line interface asbobi",
+  "main": "index.js",
+  "scripts": {
+    "auto-deploy": "node scripts/auto-deploy.js deploy",
+    "auto-schedule": "node scripts/auto-deploy.js schedule", 
+    "auto-test": "node scripts/auto-deploy.js test",
+    "start": "cross-env node scripts/start.js",
+    "build": "npm run build:cli && npm run build:core",
+    "build:cli": "cd packages/cli && npm run build",
+    "build:core": "cd packages/core && npm run build",
+    "test": "npm run test:cli && npm run test:core",
+    "test:cli": "cd packages/cli && npm test",
+    "test:core": "cd packages/core && npm test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "clean": "npm run clean:cli && npm run clean:core",
+    "clean:cli": "cd packages/cli && rm -rf dist",
+    "clean:core": "cd packages/core && rm -rf dist"
+  },
+  "keywords": [
+    "cli",
+    "command-line",
+    "idrok",
+    "automation",
+    "typescript",
+    "github-actions"
+  ],
+  "author": "DAMIR030303",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DAMIR030303/IDROK-CLI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DAMIR030303/IDROK-CLI/issues"
+  },
+  "homepage": "https://github.com/DAMIR030303/IDROK-CLI#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "cross-env": "^7.0.0"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "chalk": "^5.0.0",
+    "inquirer": "^9.0.0"
+  }
+}
